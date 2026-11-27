@@ -1,17 +1,14 @@
 import pygame
 class Mechanics:
+    LOW_HUNGER_THRESHOLD = 70
+    
     def __init__(self, debug=True):
         self.hunger = 200.0
         self.happiness = 100.0
         self.energy = 100.0
 
         self.debug = debug
-
-        self.actions = {
-            "eat":     {"hunger": +20, "happiness": +5},
-            "cuddle":  {"happiness": +15},
-            "play":    {"energy": -10, "happiness": +10},
-        }
+        
 
     def _clamp(self, value):
         return max(0, min(100, value))
@@ -42,6 +39,9 @@ class Mechanics:
                 print(f"  {stat}: {old:.2f} → {new:.2f}")
 
         self._print_stats("  → ")
+        
+    def is_sad(self):
+        return self.hunger <= self.LOW_HUNGER_THRESHOLD 
 
     def update(self, dt):
         """Called every frame — decrease stats over time."""

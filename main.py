@@ -57,7 +57,7 @@ async def main():
 
         # --- Update ---
         mechanics.update(dt)
-        pet.update(dt)
+        pet.update_mood(dt)
         manager.update(time_delta)
         
         # --- Update status bars ---

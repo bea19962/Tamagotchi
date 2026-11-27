@@ -7,7 +7,7 @@ class Pet:
         self.animations = {
             "hello": self.load_frames("sprites/hello/"),
             "idle": self.load_frames("sprites/idle/"),
-            "eat": self.load_frames("sprites/sad/"),
+            "eat": self.load_frames("sprites/happy/"),
             "sad": self.load_frames("sprites/sad/"),
             "cuddle": self.load_frames("sprites/happy/"), 
         }
@@ -38,17 +38,37 @@ class Pet:
 
         if self.frame_timer > speed:
             self.frame_timer = 0
-            # default animtation: Idle loops forever. When a button is clicked does the other animation 1 time
-            #Todo: click queue but in main or tamagotchi
-            if self.state == "idle":
+
+            # Idle and Sad loop
+            if self.state in ("idle", "sad"):
                 self.current_frame = (self.current_frame + 1) % len(frames)
             else:
+                # One-shot animations
                 if self.current_frame < len(frames) - 1:
                     self.current_frame += 1
                 else:
                     self.state = "idle"
                     self.current_frame = 0
+                    
+    def update_mood(self, mechanics):
+        """
+        Decide animation state based on mechanics,
+        but only if the pet is currently idle.
+        """
+        if self.state != "idle":
+            return
 
+        if mechanics.is_sad():
+            self.set_state("sad")
+            
+    def set_state(self, new_state):
+        if new_state == self.state:
+            return
+
+        self.state = new_state
+        self.current_frame = 0
+        self.frame_timer = 0
+    
     def draw(self, screen):
         frame = self.animations[self.state][self.current_frame]
         screen.blit(frame, (300, 200))
