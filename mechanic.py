@@ -8,12 +8,7 @@ class Mechanics:
         self.energy = 100.0
 
         self.debug = debug
-
-        self.actions = {
-            "eat":     {"hunger": +20, "happiness": +5},
-            "cuddle":  {"happiness": +15},
-            "play":    {"energy": -10, "happiness": +10},
-        }
+        
 
     def _clamp(self, value):
         return max(0, min(100, value))
