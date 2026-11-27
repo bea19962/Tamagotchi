@@ -1,5 +1,7 @@
 import pygame
 class Mechanics:
+    LOW_HUNGER_THRESHOLD = 70
+    
     def __init__(self, debug=True):
         self.hunger = 200.0
         self.happiness = 100.0
@@ -42,6 +44,9 @@ class Mechanics:
                 print(f"  {stat}: {old:.2f} → {new:.2f}")
 
         self._print_stats("  → ")
+        
+    def is_sad(self):
+        return self.hunger <= self.LOW_HUNGER_THRESHOLD 
 
     def update(self, dt):
         """Called every frame — decrease stats over time."""
